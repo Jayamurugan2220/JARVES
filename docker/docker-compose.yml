@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: ../apps/server
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/jarvis
+      - CHROMA_HOST=chroma
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    depends_on:
+      - db
+      - chroma
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=jarvis
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  chroma:
+    image: chromadb/chroma:latest
+    volumes:
+      - chromadata:/index_data
+    ports:
+      - "8001:8000"
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=jarvis-pass
+    volumes:
+      - n8ndata:/home/node/.n8n
+
+volumes:
+  pgdata:
+  chromadata:
+  n8ndata:
