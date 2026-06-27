@@ -75,12 +75,16 @@ class Orchestrator(BaseAgent):
         self.streaming.update_status(f"Task classified as {classification.category}", "planning")
         
         # 5. Check for Permissions if needed
-        if classification.security_level == "High":
-            return self.permissions.format_request(
-                classification.category, 
-                "execute high-security operation", 
-                f"Task requires {', '.join(classification.required_tools)}"
-            )
+        user_confirmed = bool(context and context.get("user_confirmed"))
+        if classification.security_level == "High" and not user_confirmed:
+            return {
+                **self.permissions.format_request(
+                    classification.category,
+                    "execute high-security operation",
+                    f"Task requires {', '.join(classification.required_tools)}",
+                ),
+                "data": {"requested_task": original_task},
+            }
 
         # 6. Coordinate Agents
         agent_mapping = {
@@ -88,7 +92,8 @@ class Orchestrator(BaseAgent):
             "Research": "RESEARCH",
             "Coding": "CODING",
             "Image Generation": "IMAGE",
-            "Voice": "VOICE"
+            "Voice": "VOICE",
+            "Cybersecurity": "CYBERSECURITY",
         }
         
         agent_name = agent_mapping.get(classification.category)

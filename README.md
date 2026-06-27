@@ -4,7 +4,7 @@ JARVIS (Just A Rather Very Intelligent System) is a multi-agent AI assistant des
 
 ## 🚀 Key Features
 
-*   **Multi-Agent Architecture**: Discrete agents for Research, Coding, Files, Images, and Cybersecurity.
+*   **Multi-Agent Architecture**: Discrete agents for Research, Coding, Files, Images, Voice, and Cybersecurity (PentAGI).
 *   **Voice Integration**: Local STT/TTS using Whisper and Piper.
 *   **Futuristic Dashboard**: React + Three.js based holographic UI.
 *   **Autonomous Planning**: ReAct framework for complex task solving.

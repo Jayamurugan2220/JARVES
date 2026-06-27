@@ -22,7 +22,8 @@ const AgentStatus = () => {
     { name: 'CODING',    status: 'Idle',    load: 0 },
     { name: 'FILE',      status: 'Standby', load: 0 },
     { name: 'IMAGE',     status: 'Idle',    load: 0 },
-    { name: 'VOICE',     status: 'Idle',    load: 0 },
+    { name: 'VOICE',          status: 'Idle',    load: 0 },
+    { name: 'CYBERSECURITY',  status: 'Idle',    load: 0 },
   ]);
   const [connected, setConnected] = useState(false);
 

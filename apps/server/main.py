@@ -14,6 +14,7 @@ from agents.research_agent import ResearchAgent
 from agents.coding_agent import CodingAgent
 from agents.image_agent import ImageAgent
 from agents.voice_agent import VoiceAgent
+from agents.cybersecurity_agent import CybersecurityAgent
 import json
 import asyncio
 
@@ -53,12 +54,14 @@ research_agent = ResearchAgent()
 coding_agent = CodingAgent()
 image_agent = ImageAgent()
 voice_agent = VoiceAgent()
+cybersecurity_agent = CybersecurityAgent()
 
 jarvis_agent.register_agent(file_agent)
 jarvis_agent.register_agent(research_agent)
 jarvis_agent.register_agent(coding_agent)
 jarvis_agent.register_agent(image_agent)
 jarvis_agent.register_agent(voice_agent)
+jarvis_agent.register_agent(cybersecurity_agent)
 
 # ─── REST API ──────────────────────────────────────────────────────────────
 
@@ -71,13 +74,25 @@ async def chat(req: ChatRequest):
     response = await jarvis_agent.execute(req.message)
     return response
 
+@app.get("/api/pentagi/status")
+async def pentagi_status():
+    """Check connectivity to the PentAGI offensive-security backend."""
+    from integrations.pentagi_client import PentAGIClient
+    client = PentAGIClient()
+    health = await client.health_check()
+    return {
+        "configured": client.configured,
+        "url": client.base_url,
+        **health,
+    }
+
 @app.get("/api/agents/status")
 async def agents_status():
     """Returns real-time status snapshot of every registered agent."""
     agents = []
     all_agents = [
         jarvis_agent, file_agent, research_agent,
-        coding_agent, image_agent, voice_agent
+        coding_agent, image_agent, voice_agent, cybersecurity_agent
     ]
     cpu = psutil.cpu_percent(interval=None)
     mem = psutil.virtual_memory().percent

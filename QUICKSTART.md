@@ -62,6 +62,62 @@ python cli.py
 
 ---
 
+## 6. PentAGI Integration (Cybersecurity / Pentesting)
+
+JARVIS routes hacking, vulnerability scanning, and penetration-testing tasks to [PentAGI](https://github.com/vxcontrol/pentagi) — a sandboxed multi-agent pentest platform with 20+ security tools (nmap, metasploit, sqlmap, etc.).
+
+### Install PentAGI (one-time)
+
+**Option A — Windows installer (recommended):**
+
+```powershell
+mkdir d:\pentagi
+cd d:\pentagi
+# Download from https://pentagi.com/downloads/windows/amd64/installer-latest.zip
+# Extract and run:
+.\installer.exe
+```
+
+During setup, configure **Ollama** as the LLM provider so it shares models with JARVIS (`http://host.docker.internal:11434`).
+
+**Option B — helper script:**
+
+```powershell
+cd d:\JARVES\scripts
+.\setup-pentagi.ps1
+```
+
+### Create an API token
+
+1. Open PentAGI at `https://localhost:8443`
+2. Go to **Settings → PentAGI API → Create Token**
+3. Copy the token into `apps/server/.env`:
+
+```env
+PENTAGI_URL=https://localhost:8443
+PENTAGI_API_TOKEN=your_token_here
+PENTAGI_MODEL_PROVIDER=ollama
+PENTAGI_VERIFY_SSL=false
+```
+
+Restart the JARVIS backend after updating `.env`.
+
+### Verify the connection
+
+```powershell
+curl http://localhost:8000/api/pentagi/status
+```
+
+### Example commands (in JARVIS CLI or desktop app)
+
+- `Scan 192.168.1.1 for open ports and services`
+- `Run a web vulnerability assessment on https://myapp.local`
+- `Explain how to test for SQL injection on my staging site`
+
+You will be prompted to **authorise** offensive security operations before PentAGI runs. Only test systems you own or have explicit permission to assess.
+
+---
+
 ## 🛠 Troubleshooting
 - **ModuleNotFoundError**: Run `pip install -r requirements.txt` in the backend folder.
 - **Cargo not found**: Ensure you installed Rust and the terminal environment path is set as shown in Step 4.

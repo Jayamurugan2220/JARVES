@@ -4,7 +4,7 @@ from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 
 class TaskClassification(BaseModel):
-    category: str = Field(description="The category of the task (Conversation, File Operations, Browser, Research, Coding, Image Generation, Voice, Automation, System Control, Multi-Agent Tasks)")
+    category: str = Field(description="The category of the task (Conversation, File Operations, Browser, Research, Coding, Image Generation, Voice, Automation, System Control, Cybersecurity, Multi-Agent Tasks)")
     complexity: int = Field(description="Complexity score from 1-10")
     required_tools: List[str] = Field(description="List of tools required for the task")
     security_level: str = Field(description="Security level (Low, Medium, High)")
@@ -26,7 +26,8 @@ class TaskRouter:
         User Request: "{task}"
         
         Provide the classification in JSON format with the following fields:
-        - category: One of (Conversation, File Operations, Browser, Research, Coding, Image Generation, Voice, Automation, System Control, Multi-Agent Tasks)
+        - category: One of (Conversation, File Operations, Browser, Research, Coding, Image Generation, Voice, Automation, System Control, Cybersecurity, Multi-Agent Tasks)
+        - Use Cybersecurity for penetration testing, vulnerability scanning, exploit research, CTF challenges, nmap/metasploit/sqlmap tasks, and ethical hacking workflows
         - complexity: 1 to 10
         - required_tools: List of likely tools (e.g., file_system, web_browser, google_search, coding_env)
         - security_level: Low, Medium, or High
